@@ -5,7 +5,7 @@ import (
 	"os/exec"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/logger"
-	"github.com/gofiber/fiber/v2/middleware/html"
+	"github.com/gofiber/template/html/v2"
 )
 
 func main() {
@@ -20,7 +20,11 @@ func main() {
 
 	app.Post("/api/v1/reconcile", func(c *fiber.Ctx) error {
 		cmd := exec.Command("python3", "agent/sandbox.py")
-		out, _ := cmd.CombinedOutput()
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			return c.Status(500).SendString(err.Error() + "\n" + string(out))
+		}
+		c.Set("Content-Type", "application/json")
 		return c.Send(out)
 	})
 
