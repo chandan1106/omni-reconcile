@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OmniReconcile Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #0b0b0b; color: #daffde; font-family: 'Inter', sans-serif; }
+        .card { background: #1a1a1a; border: 1px solid #0d9488; color: white; }
+        .btn-primary { background: #0d9488; border: none; }
+    </style>
+</head>
+<body class="container py-5">
+    <h1 class="mb-4">OmniReconcile <span class="badge bg-success">AMD MI300X Optimized</span></h1>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h3>Financial Ingestion</h3>
+                <input type="file" class="form-control mb-3" multiple>
+                <button class="btn btn-primary w-100" onclick="runReconciliation()">Run Agentic Reconciliation</button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h3>Real-time Insights</h3>
+                <pre id="output" class="bg-dark p-3" style="height: 200px; overflow: auto; border: 1px solid #333;">Awaiting instruction...</pre>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function runReconciliation() {
+            document.getElementById('output').innerText = "Agent reasoning on MI300X...";
+            const res = await fetch('/api/v1/reconcile', { method: 'POST' });
+            const data = await res.json();
+            document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
